@@ -55,6 +55,7 @@ from .client import AsyncProoflineClient, ProoflineClient, ReviewFilters
 from .exports import ExportDataset, ExportFormat, ExportPage
 from .knowledge import KnowledgeResult
 from .outcomes import AssessmentGap, CheckGap, ReviewOutcome
+from .review_diff import FindingDiff, FindingMatch, diff_findings
 
 __all__ = [
     "AgentSession",
@@ -79,6 +80,8 @@ __all__ = [
     "ExportDataset",
     "ExportFormat",
     "ExportPage",
+    "FindingDiff",
+    "FindingMatch",
     "FileReviewRequest",
     "FileReviewResponse",
     "KnowledgeResult",
@@ -118,4 +121,5 @@ __all__ = [
     "VerifyConnectionRequest",
     "__version__",
     "models",
+    "diff_findings",
 ]

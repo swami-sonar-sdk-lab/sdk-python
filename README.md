@@ -260,3 +260,24 @@ Publishing uses GitHub OIDC and the repository's `release.yml` trusted publisher
 ## License
 
 Licensed under the Apache License, Version 2.0. The generated models under `proofline/_generated` carry the MIT license of the generator templates.
+
+### Compare findings across two runs
+
+For two snapshots from the **same pull request and assessment scope**, pass the
+finding lists to `diff_findings`. Pairing uses the server's retained fingerprint,
+not a finding occurrence ID, text, or line number. Callers choose and fetch the
+two snapshots; the helper performs no API requests.
+
+```python
+from proofline import diff_findings
+
+delta = diff_findings(previous_findings, current_findings)
+for match in delta.matched:
+    if match.before.severity != match.after.severity:
+        print(match.before.severity, "→", match.after.severity, match.after.id)
+```
+
+`only_before` and `only_after` describe what each snapshot contains, not whether
+the underlying issue was fixed or newly introduced. Missing or duplicated
+fingerprints go in `uncomparable_before` or `uncomparable_after`. Check both
+review outcomes and verify any proposed fix before closing a finding.
